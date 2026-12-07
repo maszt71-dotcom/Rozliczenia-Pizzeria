@@ -186,12 +186,12 @@ FINANCE_DEFAULTS = {
 
 
 def load_data() -> pd.DataFrame:
-    # Ładuje WSZYSTKIE wpisy przez paginację (Supabase domyślnie zwraca max 1000)
+    # Ładuje WSZYSTKIE wpisy — Supabase domyślnie zwraca max 1000, obchodzimy to przez offset
     all_rows = []
     page_size = 1000
     offset = 0
     while True:
-        res = supabase.table("finanse").select("*").order("id").range(offset, offset + page_size - 1).execute()
+        res = supabase.table("finanse").select("*").order("id").offset(offset).limit(page_size).execute()
         if not res.data:
             break
         all_rows.extend(res.data)
